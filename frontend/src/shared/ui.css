@@ -54,7 +54,7 @@ body {
 }
 
 .cast-card__title {
-  margin: 0 0 var(--cast-space-3);
+  margin-block: 0 var(--cast-space-3);
   font-size: var(--cast-text-lg);
   line-height: var(--cast-leading-tight);
 }
@@ -76,7 +76,9 @@ body {
 }
 
 .cast-state__description {
-  margin: var(--cast-space-2) 0 0;
+  margin-block-start: var(--cast-space-2);
+  margin-block-end: 0;
+  margin-inline: 0;
   color: var(--cast-text-muted);
 }
 
@@ -98,7 +100,7 @@ body {
 }
 
 .cast-dialog__title {
-  margin: 0 0 var(--cast-space-3);
+  margin-block: 0 var(--cast-space-3);
   font-size: var(--cast-text-xl);
   line-height: var(--cast-leading-tight);
 }
@@ -107,7 +109,7 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: var(--cast-space-2);
-  margin-top: var(--cast-space-4);
+  margin-block-start: var(--cast-space-4);
 }
 
 @media (prefers-reduced-motion: reduce) {
