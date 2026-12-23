@@ -1,0 +1,101 @@
+.recruiter-dashboard {
+  display: grid;
+  gap: var(--cast-space-4);
+}
+
+.recruiter-dashboard__heading {
+  margin: 0;
+  font-size: var(--cast-text-2xl);
+  line-height: var(--cast-leading-tight);
+}
+
+.recruiter-dashboard__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cast-space-4);
+}
+
+.recruiter-dashboard__metric {
+  --recruiter-dashboard-accent: var(--cast-border);
+
+  border-block-start: 4px solid var(--recruiter-dashboard-accent);
+}
+
+.recruiter-dashboard__metric--active {
+  --recruiter-dashboard-accent: var(--cast-brand-green-700);
+}
+
+.recruiter-dashboard__metric--review {
+  --recruiter-dashboard-accent: var(--cast-danger);
+}
+
+.recruiter-dashboard__metric--completed {
+  --recruiter-dashboard-accent: var(--cast-brand-green-900);
+}
+
+.recruiter-dashboard__metric--invited {
+  --recruiter-dashboard-accent: var(--cast-ink-700);
+}
+
+.recruiter-dashboard__metric-value {
+  margin: 0;
+  font-size: var(--cast-text-2xl);
+  font-weight: 700;
+  line-height: var(--cast-leading-tight);
+}
+
+.recruiter-dashboard__recent-list {
+  display: grid;
+  gap: var(--cast-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recruiter-dashboard__recent-item {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cast-space-2);
+  padding-block: var(--cast-space-2);
+  border-block-end: 1px solid var(--cast-border);
+}
+
+.recruiter-dashboard__recent-item > span:last-child {
+  color: var(--cast-text-muted);
+  text-align: end;
+}
+
+.recruiter-dashboard__recent-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: var(--cast-space-4);
+}
+
+@media (max-width: 1024px) {
+  .recruiter-dashboard__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .recruiter-dashboard__metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiter-dashboard__recent-item {
+    grid-template-columns: 1fr;
+    gap: var(--cast-space-1);
+  }
+
+  .recruiter-dashboard__recent-item > span:last-child {
+    text-align: start;
+  }
+
+  .recruiter-dashboard__recent-actions {
+    justify-content: stretch;
+  }
+
+  .recruiter-dashboard__recent-actions .cast-button {
+    inline-size: 100%;
+  }
+}
