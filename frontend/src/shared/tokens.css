@@ -1,0 +1,78 @@
+/*
+ * CAST design tokens (CAST-30 / CAST-PLAN-02).
+ *
+ * Provisional values derived from the written Plane UI prompts (cream form
+ * pane, green gradient brand rail). Pixel reconciliation against the Figma
+ * PNG exports and the visual audit is pending until those assets are
+ * supplied; see docs/design-system/cast-design-system.md.
+ */
+
+:root {
+  /* Brand palette */
+  --cast-brand-green-950: #052e16;
+  --cast-brand-green-900: #14532d;
+  --cast-brand-green-700: #15803d;
+  --cast-brand-green-600: #16a34a;
+  --cast-brand-rail: linear-gradient(
+    180deg,
+    var(--cast-brand-green-950) 0%,
+    var(--cast-brand-green-700) 100%
+  );
+
+  /* Neutral and surface palette */
+  --cast-cream-50: #fbf7ef;
+  --cast-cream-100: #f4edde;
+  --cast-surface: #ffffff;
+  --cast-border: #e2dbc9;
+  --cast-ink-900: #1c1917;
+  --cast-ink-700: #44403c;
+
+  /* Semantic colors (>= 4.5:1 contrast on cream and surface) */
+  --cast-text: var(--cast-ink-900);
+  --cast-text-muted: var(--cast-ink-700);
+  --cast-action: var(--cast-brand-green-700);
+  --cast-action-hover: var(--cast-brand-green-900);
+  --cast-action-contrast: #ffffff;
+  --cast-danger: #b91c1c;
+  --cast-focus-ring: var(--cast-brand-green-700);
+
+  /* Spacing scale (4px base) */
+  --cast-space-1: 4px;
+  --cast-space-2: 8px;
+  --cast-space-3: 12px;
+  --cast-space-4: 16px;
+  --cast-space-5: 24px;
+  --cast-space-6: 32px;
+  --cast-space-7: 48px;
+  --cast-space-8: 64px;
+
+  /* Typography */
+  --cast-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --cast-text-xs: 0.75rem;
+  --cast-text-sm: 0.875rem;
+  --cast-text-base: 1rem;
+  --cast-text-lg: 1.125rem;
+  --cast-text-xl: 1.375rem;
+  --cast-text-2xl: 1.75rem;
+  --cast-leading-tight: 1.25;
+  --cast-leading-normal: 1.5;
+
+  /* Shape and elevation */
+  --cast-radius-sm: 6px;
+  --cast-radius-md: 10px;
+  --cast-radius-lg: 16px;
+  --cast-shadow-card: 0 1px 2px rgb(28 25 23 / 0.08), 0 4px 12px rgb(28 25 23 / 0.06);
+
+  /* Focus */
+  --cast-focus-width: 3px;
+  --cast-focus-offset: 2px;
+
+  /* Motion (short; disabled under prefers-reduced-motion) */
+  --cast-motion-fast: 120ms;
+  --cast-motion-base: 200ms;
+  --cast-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Shell geometry (provisional pending the visual audit) */
+  --cast-shell-header-height: 64px;
+  --cast-shell-sidebar-width: 264px;
+}

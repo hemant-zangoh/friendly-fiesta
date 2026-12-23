@@ -118,6 +118,16 @@ CAST-44 is documentation-only. Next ticket: CAST-16. Do not treat historical Don
 paths from another workspace as evidence for this repository. Commit and PR steps require an
 explicit go-ahead; nothing remote changes without it.
 
+## CAST-30 handoff
+
+CAST-30 / CAST-PLAN-02 builds the frontend from scratch in this repository (no prior scaffold
+existed here): React 19 + TypeScript + Vite under `frontend/`, shared tokens and accessible
+primitives in `frontend/src/shared/`, and the responsive recruiter shell in
+`frontend/src/features/recruiter/`. Token values are provisional: the four Figma PNG exports
+and the visual audit were not supplied, so pixel parity is recorded as pending in
+`docs/design-system/cast-design-system.md`. No commit, push, or PR happens without explicit
+go-ahead.
+
 ## Change control
 
 - Update these documents only when an approved ticket changes the contract.
