@@ -20,12 +20,14 @@ from backend.app.core.errors import (
     register_error_handlers,
 )
 from backend.app.core.pagination import DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, paginate
+from backend.app.core.security import register_security_headers
 
 API_V1_PREFIX = "/api/v1"
 SAMPLE_IDS = tuple(f"sample-{number:04d}" for number in range(1, 151))
 
 app = FastAPI(title="Interview OS API", version="1.0.0")
 register_error_handlers(app)
+register_security_headers(app)
 
 
 @app.middleware("http")
