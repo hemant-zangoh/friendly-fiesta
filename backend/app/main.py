@@ -8,12 +8,17 @@ lands with CAST-24 before any protected route is released.
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import uuid
-from typing import Optional
+from typing import AsyncIterator, Optional
 
 from fastapi import APIRouter, FastAPI, Query, Request
 
-from backend.app.core.database import development_connection, migrate_up
+from backend.app.core.database import (
+    configured_database_path,
+    development_connection,
+    migrate_up,
+)
 from backend.app.core.errors import (
     SERVICE_UNAVAILABLE,
     ApiError,
@@ -25,7 +30,21 @@ from backend.app.core.security import register_security_headers
 API_V1_PREFIX = "/api/v1"
 SAMPLE_IDS = tuple(f"sample-{number:04d}" for number in range(1, 151))
 
-app = FastAPI(title="Interview OS API", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Apply the configured migration chain once during application startup."""
+    connection = None
+    try:
+        connection = development_connection(configured_database_path())
+        migrate_up(connection)
+    finally:
+        if connection is not None:
+            connection.close()
+    yield
+
+
+app = FastAPI(title="Interview OS API", version="1.0.0", lifespan=lifespan)
 register_error_handlers(app)
 register_security_headers(app)
 
@@ -54,7 +73,7 @@ def health_ready() -> dict:
     """Readiness probe: the storage adapter and migration chain apply."""
     connection = None
     try:
-        connection = development_connection(":memory:")
+        connection = development_connection(configured_database_path())
         migrate_up(connection)
     except Exception:
         raise ApiError(503, SERVICE_UNAVAILABLE, "Storage is not ready.")
