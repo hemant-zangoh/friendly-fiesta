@@ -2,6 +2,8 @@
 
 This ledger keeps Plane snapshot status separate from local checkout
 evidence. Architecture lives in [architecture.md](architecture.md).
+Workflow diagrams live in [workflows/interview-os.md](workflows/interview-os.md).
+Project tracker: [Plane — CAST project](https://i.zangoh.com/plane/zangoh/projects/ce51dab5-1de9-4132-98ab-a7df86606770/issues/42071b1d-c72c-4756-8705-786bee8598e2/).
 
 ## Canonical checkout record
 
@@ -58,5 +60,29 @@ from the Plane notes only.
   board) has no local implementation evidence yet and is the next ticket in
   numbered order.
 - **Decision: epic exit deferred until CAST-44 evidence is recorded in this
-  ledger.** Exit will be confirmed only after both children's prerequisites,
+  ledger.** CAST-44 evidence is now recorded in the CAST-44 section below;
+  exit will be confirmed only after both children's prerequisites,
   acceptance checks, open risks, and rollback notes are reviewed together.
+
+## CAST-44 — Commit workflow diagrams + tickets board
+
+- Execution position: 2 of 34. Prerequisites: CAST-21 (evidence present in
+  this checkout, confirmed before implementation).
+- Local status: implemented as documentation in this checkout; uncommitted
+  working-tree changes (no commit without an approved local-commit decision).
+- Delivered: recruiter release-to-review and candidate entry-to-receipt
+  Mermaid diagrams in [workflows/interview-os.md](workflows/interview-os.md),
+  traced 1:1 against the endpoint and state tables in
+  [api/assessment-sessions.md](api/assessment-sessions.md) §2–§3, plus this
+  ledger's tracker links and handoff record.
+- Verification: manual trace of every diagram edge against the contract
+  routes and state rules; relative links checked; `git diff` reviewed line
+  by line. No Mermaid linter exists in this checkout, so diagram syntax was
+  verified by inspection.
+- Command gaps: no pytest, TypeScript, Vitest, Playwright/axe, or production
+  build tooling exists in this checkout yet; project gates are not runnable
+  and are recorded here per the ledger convention.
+- Rollback: delete `docs/workflows/`; revert the additions in this file. No
+  runtime or schema impact.
+- Next dependency: identity and membership vertical slice with
+  tenant-scoped authorization tests (per the CAST-21 handoff).
