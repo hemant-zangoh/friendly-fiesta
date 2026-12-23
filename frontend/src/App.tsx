@@ -8,10 +8,8 @@ import {
 } from './features/auth/AuthPages'
 import { CheckEmailPage } from './features/auth/recovery/CheckEmailPage'
 import { useAuthSession } from './features/auth/session/useAuthSession'
-import {
-  DASHBOARD_NAV_ITEMS,
-  RecruiterDashboardPage,
-} from './features/recruiter/RecruiterPages'
+import { DASHBOARD_NAV_ITEMS } from './features/recruiter/RecruiterPages'
+import { RecruiterDashboardPage } from './features/recruiter/dashboard/DashboardPage'
 import { RecruiterShell } from './features/recruiter/shell/RecruiterShell'
 import { api } from './shared/api'
 import { applyDocumentLocale, resolveLocale } from './shared/i18n'
