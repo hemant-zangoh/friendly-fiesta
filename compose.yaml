@@ -6,6 +6,9 @@ services:
     environment:
       DATABASE_PATH: /data/tasks.db
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      AUTH_TRUSTED_ORIGIN: ${AUTH_TRUSTED_ORIGIN:-http://localhost:8080}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      AUTH_ALLOW_FIXTURE_IDENTITY: ${AUTH_ALLOW_FIXTURE_IDENTITY:-false}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     volumes:

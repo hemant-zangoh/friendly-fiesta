@@ -130,6 +130,95 @@ and the visual audit were not supplied, so pixel parity is recorded as pending i
 `docs/design-system/cast-design-system.md`. No commit, push, or PR happens without explicit
 go-ahead.
 
+## CAST-24 handoff
+
+CAST-24 / CAST-PLAN-03 implements the isolated-repository backend slice for
+workspace authentication and password recovery. It does not implement the
+CAST-53 browser journey, local demo seeding, launcher behavior, frontend sign-in
+screens, PostgreSQL runtime wiring, or production email delivery.
+
+Approved runtime files:
+
+- `backend/app/core/auth.py`
+- `backend/app/core/config.py`
+- `backend/app/core/database.py`
+- `backend/app/core/deps.py`
+- `backend/app/domains/auth/credentials/service.py`
+- `backend/app/domains/auth/ports.py`
+- `backend/app/domains/auth/recovery/service.py`
+- `backend/app/domains/auth/router.py`
+- `backend/app/domains/auth/schemas.py`
+- `backend/app/domains/auth/sessions/service.py`
+- `backend/app/main.py`
+- `backend/migrations/postgres/0002_cast_auth.sql`
+- `backend/migrations/postgres/0002_cast_auth.down.sql`
+- `backend/requirements.txt`
+- `backend/tests/test_auth.py`
+- `.env.example`
+- `compose.yaml`
+- `docs/api/auth.md`
+- `docs/api/conventions.md`
+- `docs/api/storage.md`
+- `docs/tickets.md`
+
+The implementation uses opaque hashed server-side sessions, an
+`HttpOnly` / `SameSite=Lax` cookie, exact-origin CSRF checks, server-derived
+memberships and roles, eight-hour sessions, 24-hour verification tokens, and
+30-minute single-use recovery tokens. Registration never creates a workspace
+membership. Password reset revokes all account sessions.
+
+### CAST-24 verification status
+
+Completed in this environment:
+
+```sh
+python -m py_compile   backend/app/core/config.py   backend/app/core/auth.py   backend/app/core/deps.py   backend/app/core/database.py   backend/app/main.py   backend/app/domains/auth/ports.py   backend/app/domains/auth/schemas.py   backend/app/domains/auth/credentials/service.py   backend/app/domains/auth/sessions/service.py   backend/app/domains/auth/recovery/service.py   backend/app/domains/auth/router.py   backend/tests/test_auth.py
+# PASS
+
+python - <<'CHECK_PY'
+# Stdlib-only migration ledger and production configuration assertions:
+# 0001 -> 0002 upgrade, repeat startup, additive 0002 rollback, full
+# up/down/up, and production Secure-cookie / fixture-identity defaults.
+CHECK_PY
+# PASS: stdlib migration ledger and production config checks
+```
+
+Blocked in this environment:
+
+```sh
+python -m pytest backend/tests/test_auth.py
+# BLOCKED: /usr/local/bin/python has no pytest module
+
+python -m pytest
+# BLOCKED by the same missing backend dependencies
+
+cd frontend && npx tsc -b && npm run test && npm run test:e2e && npm run build
+# BLOCKED: frontend/node_modules is absent; dependency installation was not
+# approved in this execution
+```
+
+The local dependency installation request was declined, so the focused auth
+suite, complete backend suite, TypeScript, Vitest, Playwright/axe, production
+build, OpenAPI runtime validation, and browser behavior remain unverified.
+No demo login or first-usable-stack claim is made.
+
+### CAST-24 limitations and blockers
+
+1. Production storage still uses the SQLite development adapter guard; the
+   PostgreSQL runtime must be wired and verified before rollout.
+2. No production email provider or delivery contract is approved. The mail port
+   is injectable and tests use an in-memory capture adapter.
+3. Workspace membership creation remains an explicitly authorized lifecycle
+   operation. This ticket only reads and enforces existing membership records.
+4. The five authentication design exports belong to CAST-53 and are not used
+   by this backend-only slice.
+5. The local demo seed has no approved owner or file plan.
+
+Rollback: reverse the `0002_cast_auth` ledger entry with its down migration,
+which removes only authentication-owned tables and data, then revert the
+application and configuration changes. Foundation users, organizations,
+memberships, roles, assessments, and tenant audit events are preserved.
+
 ## Change control
 
 - Update these documents only when an approved ticket changes the contract.

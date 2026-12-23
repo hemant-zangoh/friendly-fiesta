@@ -81,12 +81,23 @@ Implemented in `backend/app/core/pagination.py`:
 - Key semantics (scope, retention, and conflict behavior on differing
   payloads for one key) are finalized by the first write-path ticket and must
   be recorded here when decided.
+- For CAST-24 auth writes, domain replay controls are authoritative:
+  registration is duplicate-safe; verification and recovery tokens are
+  single-use; recovery is throttled; sign-in and sign-out intentionally rotate
+  or revoke sessions rather than replaying a stored mutation.
 
-## Authentication seam
+## Authentication and authorization
 
-This foundation ticket deliberately ships no authentication middleware.
-Protected routes are blocked until CAST-24 lands full production authorization
-and authentication checks; the identity seam is the only exception path.
+CAST-24 exposes opaque server-side sessions through an `HttpOnly`,
+`SameSite=Lax` cookie. Production and HTTPS deployments require `Secure`.
+State-changing routes require an `Origin` header matching the exact configured
+trusted origin; missing or untrusted origins are rejected. There is no CORS or
+cross-origin credential support.
+
+Organizations, memberships, roles, and permissions are derived only from
+server-side records. Request fields cannot select a workspace or escalate a
+role. The authenticated principal contract is documented in
+[`auth.md`](auth.md).
 
 ## Health and readiness
 

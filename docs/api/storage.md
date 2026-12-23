@@ -29,6 +29,21 @@ Foundation tables (migration `0001_cast_foundation.sql`):
 | Audit | `audit_events` | Actor, subject, action, outcome, timestamp. |
 | AI artifacts | `ai_artifacts` | Status defaults to `blocked_pending_approval` (threat model PD-1); provider use stays blocked until approved. |
 
+Authentication state (migration `0002_cast_auth.sql`):
+
+| Group | Tables | Notes |
+| --- | --- | --- |
+| Credentials | `auth_credentials` | One password hash and verification state per global user. |
+| Verification | `auth_email_verifications` | Hashed single-use tokens with a 24-hour expiry. |
+| Sessions | `auth_sessions` | Hashed opaque browser sessions with an eight-hour expiry. |
+| Recovery | `auth_password_resets` | Hashed single-use tokens with a 30-minute expiry. |
+| Throttling | `auth_throttle_events` | Hashed subject identifiers for recovery attempts. |
+| Account audit | `auth_audit_events` | Account lifecycle events that have no tenant scope. |
+
+The `0002` down migration removes only these authentication tables and their
+data. It preserves foundation organizations, users, roles, memberships,
+assessments, assessment sessions, and tenant `audit_events`.
+
 Relationship shape (composite references only):
 
 ```text
@@ -62,9 +77,9 @@ organizations 1---* audit_events
 
 ## Migration ordering and engines
 
-- Chain: `backend/migrations/postgres/0001_cast_foundation.sql` up,
-  `0001_cast_foundation.down.sql` down. Later schema migrations belong to
-  the consuming domains and must number after the recovered chain.
+- Chain: `0001_cast_foundation.sql`, then `0002_cast_auth.sql`, with
+  matching `.down.sql` files. Later schema migrations belong to the consuming
+  domains and must number after this chain.
 - The DDL is deliberately portable (TEXT identifiers, ISO 8601 UTC
   timestamp text) so the same file applies to disposable PostgreSQL and
   the SQLite development adapter. PostgreSQL-native types, row-level
