@@ -8,7 +8,7 @@ This file records the CAST-21 delivery state and the handoff boundary for the ne
 | --- | --- | --- | --- |
 | CAST-1 | Epic scope and prerequisites | Open | Requires CAST-21 and CAST-44 acceptance evidence before closure. |
 | CAST-21 | Establish product architecture and delivery contract | Documentation implemented; pending user review and PR approval | Four approved documents created and verified in the isolated repository. |
-| CAST-44 | Next execution step | Not started | Requires a separate plan, explicit approval, implementation, and verification evidence. |
+| CAST-44 | Commit workflow diagrams + tickets board | Documentation implemented; pending user review and PR approval | Workflow diagrams and board update created and verified in the isolated repository. |
 
 ## CAST-1 dependency
 
@@ -78,6 +78,45 @@ Before planning CAST-44, attach or export:
 3. Any design export required by CAST-44, if present.
 
 Do not implement CAST-44 based on assumptions from this ticket.
+
+## CAST-44 scope
+
+Approved files:
+
+- [`docs/workflows/interview-os.md`](workflows/interview-os.md) (created)
+- `docs/tickets.md` (this file)
+
+Plane tracker: <https://i.zangoh.com/plane/zangoh/projects/ce51dab5-1de9-4132-98ab-a7df86606770/issues/>
+
+## CAST-44 acceptance criteria
+
+- Recruiter release-to-review and candidate entry-to-receipt Mermaid diagrams document actual product state transitions and execution order.
+- Diagrams match the flows in `architecture.md`, the boundaries in the assessment ADR, and the state expectations in `api/assessment-sessions.md`.
+- Unsettled behavior remains labeled as an open decision; no rules are invented.
+- This board links the workflow document and the Plane tracker.
+- Each file stays below the 500-line cap.
+
+## CAST-44 verification
+
+Run these checks from the repository root:
+
+```sh
+git status --short
+wc -l docs/workflows/interview-os.md docs/tickets.md
+rg -n '```mermaid' docs/workflows/interview-os.md
+rg -n 'workflows/interview-os.md' docs/tickets.md
+```
+
+Expected result: only the two approved files change; `README.md` is untouched; both files are
+below 500 lines; both Mermaid diagrams are present; board links resolve. The runtime gates
+(pytest, TypeScript, Vitest, Playwright/axe, production build) cannot run because this
+checkout contains no `backend/` or `frontend/`; this is recorded as a known gap.
+
+## CAST-44 handoff
+
+CAST-44 is documentation-only. Next ticket: CAST-16. Do not treat historical Done evidence or
+paths from another workspace as evidence for this repository. Commit and PR steps require an
+explicit go-ahead; nothing remote changes without it.
 
 ## Change control
 
