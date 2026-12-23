@@ -14,9 +14,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--cast-space-5);
+  padding-block: 0;
+  padding-inline: var(--cast-space-5);
   background: var(--cast-surface);
-  border-bottom: 1px solid var(--cast-border);
+  border-block-end: 1px solid var(--cast-border);
 }
 
 .cast-shell__brand {
@@ -33,8 +34,9 @@
 .cast-shell__nav {
   grid-area: nav;
   background: var(--cast-cream-100);
-  border-right: 1px solid var(--cast-border);
-  padding: var(--cast-space-4) var(--cast-space-3);
+  border-inline-end: 1px solid var(--cast-border);
+  padding-block: var(--cast-space-4);
+  padding-inline: var(--cast-space-3);
 }
 
 .cast-shell__nav-list {
@@ -48,7 +50,8 @@
 
 .cast-shell__nav-link {
   display: block;
-  padding: var(--cast-space-2) var(--cast-space-3);
+  padding-block: var(--cast-space-2);
+  padding-inline: var(--cast-space-3);
   border-radius: var(--cast-radius-sm);
   color: var(--cast-text);
   text-decoration: none;
@@ -68,7 +71,8 @@
 
 .cast-shell__content {
   grid-area: content;
-  padding: var(--cast-space-5);
+  padding-block: var(--cast-space-5);
+  padding-inline: var(--cast-space-5);
   min-width: 0;
 }
 
@@ -91,9 +95,10 @@
   }
 
   .cast-shell__nav {
-    border-right: none;
-    border-bottom: 1px solid var(--cast-border);
-    padding: var(--cast-space-2) var(--cast-space-3);
+    border-inline-end: none;
+    border-block-end: 1px solid var(--cast-border);
+    padding-block: var(--cast-space-2);
+    padding-inline: var(--cast-space-3);
     overflow-x: auto;
   }
 
@@ -102,6 +107,7 @@
   }
 
   .cast-shell__content {
-    padding: var(--cast-space-4);
+    padding-block: var(--cast-space-4);
+    padding-inline: var(--cast-space-4);
   }
 }

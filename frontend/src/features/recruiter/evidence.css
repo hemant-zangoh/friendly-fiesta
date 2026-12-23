@@ -1,0 +1,45 @@
+.cast-evidence-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(28 25 23 / 0.45);
+}
+
+.cast-evidence-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(100%, 32rem);
+  max-block-size: 100%;
+  padding-block: var(--cast-space-5);
+  padding-inline: var(--cast-space-5);
+  overflow-block: auto;
+  background: var(--cast-surface);
+  border-inline-start: 1px solid var(--cast-border);
+  box-shadow: var(--cast-shadow-card);
+  transform: translateX(var(--cast-evidence-drawer-translate, 100%));
+  transition: transform var(--cast-motion-base) var(--cast-motion-ease);
+}
+
+.cast-evidence-drawer[data-state='open'] {
+  transform: translateX(0);
+}
+
+html[dir='rtl'] .cast-evidence-drawer {
+  --cast-evidence-drawer-translate: -100%;
+}
+
+html[dir='rtl'] .cast-evidence-drawer[data-state='open'] {
+  transform: translateX(0);
+}
+
+.cast-evidence-drawer code,
+.cast-evidence-drawer pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-evidence-drawer {
+    transition-duration: 0.01ms;
+  }
+}
