@@ -19,9 +19,18 @@ from typing import Iterator, Union
 from backend.app.core.config import Settings
 
 _MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations" / "postgres"
-FOUNDATION_UP = _MIGRATIONS_DIR / "0001_cast_foundation.sql"
-FOUNDATION_DOWN = _MIGRATIONS_DIR / "0001_cast_foundation.down.sql"
-FOUNDATION_VERSION = "0001_cast_foundation"
+MIGRATIONS = (
+    (
+        "0001_cast_foundation",
+        _MIGRATIONS_DIR / "0001_cast_foundation.sql",
+        _MIGRATIONS_DIR / "0001_cast_foundation.down.sql",
+    ),
+    (
+        "0002_cast_auth",
+        _MIGRATIONS_DIR / "0002_cast_auth.sql",
+        _MIGRATIONS_DIR / "0002_cast_auth.down.sql",
+    ),
+)
 
 
 def configured_database_path() -> str:
@@ -61,7 +70,44 @@ def apply_sql_file(connection: sqlite3.Connection, script_path: Path) -> None:
 
 
 def migrate_up(connection: sqlite3.Connection) -> None:
-    """Apply the foundation migration once and record its version."""
+    """Apply every pending migration once and record its ledger version."""
+    _ensure_migration_ledger(connection)
+    for version, up_path, _ in MIGRATIONS:
+        applied = connection.execute(
+            "SELECT 1 FROM schema_migrations WHERE version = ?",
+            (version,),
+        ).fetchone()
+        if applied is not None:
+            continue
+        apply_sql_file(connection, up_path)
+        connection.execute(
+            "INSERT INTO schema_migrations (version) VALUES (?)",
+            (version,),
+        )
+        connection.commit()
+
+
+def migrate_down(connection: sqlite3.Connection) -> None:
+    """Reverse applied migrations in reverse order and clear the ledger."""
+    _ensure_migration_ledger(connection)
+    for version, _, down_path in reversed(MIGRATIONS):
+        applied = connection.execute(
+            "SELECT 1 FROM schema_migrations WHERE version = ?",
+            (version,),
+        ).fetchone()
+        if applied is None:
+            continue
+        apply_sql_file(connection, down_path)
+        connection.execute(
+            "DELETE FROM schema_migrations WHERE version = ?",
+            (version,),
+        )
+        connection.commit()
+    connection.execute("DROP TABLE IF EXISTS schema_migrations")
+    connection.commit()
+
+
+def _ensure_migration_ledger(connection: sqlite3.Connection) -> None:
     connection.execute(
         """
         CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -69,27 +115,5 @@ def migrate_up(connection: sqlite3.Connection) -> None:
             applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
         """
-    )
-    connection.commit()
-    applied = connection.execute(
-        "SELECT 1 FROM schema_migrations WHERE version = ?",
-        (FOUNDATION_VERSION,),
-    ).fetchone()
-    if applied is not None:
-        return
-    apply_sql_file(connection, FOUNDATION_UP)
-    connection.execute(
-        "INSERT INTO schema_migrations (version) VALUES (?)",
-        (FOUNDATION_VERSION,),
-    )
-    connection.commit()
-
-
-def migrate_down(connection: sqlite3.Connection) -> None:
-    """Reverse the foundation migration and remove its version record."""
-    apply_sql_file(connection, FOUNDATION_DOWN)
-    connection.execute(
-        "DELETE FROM schema_migrations WHERE version = ?",
-        (FOUNDATION_VERSION,),
     )
     connection.commit()
