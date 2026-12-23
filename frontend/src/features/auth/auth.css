@@ -1,0 +1,198 @@
+/*
+ * CAST-53 auth screens: split shell with gradient brand rail and cream form
+ * pane, built from the shared CAST design tokens. Provisional geometry and
+ * spacing are pending reconciliation against the Figma PNG exports and the
+ * visual audit, which have not been supplied yet.
+ */
+
+.cast-auth {
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) 1fr;
+  min-height: 100vh;
+  background: var(--cast-cream-50);
+  color: var(--cast-text);
+  font-family: var(--cast-font-sans);
+}
+
+.cast-auth__rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--cast-space-5);
+  padding: var(--cast-space-7) var(--cast-space-6);
+  background: var(--cast-brand-rail);
+  color: var(--cast-action-contrast);
+}
+
+.cast-auth__brand {
+  margin: 0;
+  font-size: var(--cast-text-xl);
+  font-weight: 700;
+  line-height: var(--cast-leading-tight);
+}
+
+.cast-auth__value {
+  margin: 0;
+  max-width: 28ch;
+  font-size: var(--cast-text-lg);
+  line-height: var(--cast-leading-normal);
+}
+
+.cast-auth__pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cast-space-6);
+}
+
+.cast-auth__column {
+  display: grid;
+  gap: var(--cast-space-4);
+  width: min(100%, 400px);
+}
+
+.cast-auth__title {
+  margin: 0;
+  font-size: var(--cast-text-2xl);
+  line-height: var(--cast-leading-tight);
+}
+
+.cast-auth__description {
+  margin: 0;
+  color: var(--cast-text-muted);
+  line-height: var(--cast-leading-normal);
+}
+
+.cast-auth__form {
+  display: grid;
+  gap: var(--cast-space-4);
+}
+
+.cast-auth__field {
+  display: grid;
+  gap: var(--cast-space-1);
+}
+
+.cast-auth__label {
+  font-size: var(--cast-text-sm);
+  font-weight: 600;
+}
+
+.cast-auth__input {
+  font: inherit;
+  padding: var(--cast-space-2) var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-surface);
+  color: var(--cast-text);
+}
+
+.cast-auth__input:focus-visible {
+  outline: var(--cast-focus-width) solid var(--cast-focus-ring);
+  outline-offset: var(--cast-focus-offset);
+}
+
+.cast-auth__hint {
+  margin: 0;
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+}
+
+.cast-auth__error {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+  color: var(--cast-danger);
+}
+
+.cast-auth__notice {
+  margin: 0;
+  padding: var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-surface);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-auth__links {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+}
+
+.cast-auth__links a {
+  color: var(--cast-action);
+}
+
+.cast-auth__check {
+  display: grid;
+  gap: var(--cast-space-3);
+  justify-items: start;
+}
+
+.cast-auth__check p {
+  margin: 0;
+  line-height: var(--cast-leading-normal);
+}
+
+.cast-auth__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--cast-action);
+}
+
+.cast-auth-gate {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--cast-space-6);
+  background: var(--cast-cream-50);
+  font-family: var(--cast-font-sans);
+}
+
+.cast-session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--cast-space-3);
+  padding: var(--cast-space-2) var(--cast-space-4);
+  border-bottom: 1px solid var(--cast-border);
+  background: var(--cast-surface);
+  font-family: var(--cast-font-sans);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-candidate,
+.cast-invite {
+  display: grid;
+  align-content: start;
+  gap: var(--cast-space-4);
+  min-height: 100vh;
+  padding: var(--cast-space-6);
+  background: var(--cast-cream-50);
+  color: var(--cast-text);
+  font-family: var(--cast-font-sans);
+}
+
+.cast-candidate h1,
+.cast-invite h1 {
+  margin: 0;
+  font-size: var(--cast-text-2xl);
+}
+
+.cast-candidate p,
+.cast-invite p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--cast-text-muted);
+  line-height: var(--cast-leading-normal);
+}
+
+@media (max-width: 768px) {
+  .cast-auth {
+    grid-template-columns: 1fr;
+  }
+
+  .cast-auth__rail {
+    min-height: 160px;
+    padding: var(--cast-space-5) var(--cast-space-4);
+  }
+}
