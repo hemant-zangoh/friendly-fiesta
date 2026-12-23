@@ -10,6 +10,7 @@ This file records the CAST-21 delivery state and the handoff boundary for the ne
 | CAST-21 | Establish product architecture and delivery contract | Documentation implemented; pending user review and PR approval | Four approved documents created and verified in the isolated repository. |
 | CAST-44 | Commit workflow diagrams + tickets board | Documentation implemented; pending user review and PR approval | Workflow diagrams and board update created and verified in the isolated repository. |
 | CAST-30 | Build CAST design system and responsive application shell | Slice 2 Docker Compose implemented; verification recorded separately | Compose delivery adds persistent SQLite storage, backend readiness, and same-origin API proxying. |
+| CAST-30 | Build CAST design system and responsive application shell — Slice 3 | Implementation ready; verification blocked by unavailable dependencies | Isolated Chromium and axe harness added; dependency installation and all runtime gates remain pending in this environment. |
 
 ## CAST-1 dependency
 
