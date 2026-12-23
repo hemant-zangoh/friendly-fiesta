@@ -1,4 +1,9 @@
 import type { ReactNode } from 'react'
+import {
+  defaultLocale,
+  translate,
+  type Locale,
+} from '../../../shared/i18n'
 import './shell.css'
 
 export interface ShellNavItem {
@@ -13,6 +18,7 @@ export interface RecruiterShellProps {
   brandName: string
   activeItemId: string
   navItems: ShellNavItem[]
+  locale?: Locale
   children: ReactNode
 }
 
@@ -21,6 +27,7 @@ export function RecruiterShell({
   brandName,
   activeItemId,
   navItems,
+  locale = defaultLocale,
   children,
 }: RecruiterShellProps) {
   const visibleItems = navItems.filter((item) => item.roles.includes(role))
@@ -29,9 +36,9 @@ export function RecruiterShell({
     <div className="cast-shell">
       <header className="cast-shell__header">
         <span className="cast-shell__brand">{brandName}</span>
-        <span className="cast-shell__role">{role}</span>
+        <span className="cast-shell__role">{translate(locale, 'role.recruiter')}</span>
       </header>
-      <nav className="cast-shell__nav" aria-label="Primary">
+      <nav className="cast-shell__nav" aria-label={translate(locale, 'navigation.primary')}>
         <ul className="cast-shell__nav-list">
           {visibleItems.map((item) => {
             const active = item.id === activeItemId
