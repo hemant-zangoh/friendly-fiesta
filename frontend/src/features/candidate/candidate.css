@@ -1,0 +1,120 @@
+/*
+ * Candidate invitation, welcome, and readiness styles (CAST-25).
+ *
+ * Geometry is prompt-based: the Figma PNG exports and the visual audit were
+ * not supplied with this task, so pixel reconciliation stays pending in
+ * line with the CAST-30 token precedent. Colors and spacing come from the
+ * shared design tokens only.
+ */
+
+.cast-candidate-flow {
+  min-height: 100vh;
+  background: var(--cast-cream-50);
+  color: var(--cast-text);
+  font-family: var(--cast-font-sans);
+}
+
+.cast-candidate__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cast-space-4);
+  padding: var(--cast-space-4) var(--cast-space-6);
+  border-bottom: 1px solid var(--cast-border);
+  background: var(--cast-surface);
+}
+
+.cast-candidate__brand {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cast-brand-green-900);
+}
+
+.cast-candidate__role {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+  color: var(--cast-text-muted);
+}
+
+.cast-candidate__main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--cast-space-6);
+  display: grid;
+  gap: var(--cast-space-5);
+}
+
+.cast-candidate__summary {
+  margin: 0;
+  display: grid;
+  gap: var(--cast-space-2);
+}
+
+.cast-candidate__summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--cast-space-4);
+  border-bottom: 1px solid var(--cast-border);
+  padding-bottom: var(--cast-space-2);
+}
+
+.cast-candidate__summary-row dt {
+  color: var(--cast-text-muted);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-candidate__summary-row dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cast-readiness__feedback {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+  color: var(--cast-text-muted);
+}
+
+.cast-readiness__feedback--error {
+  color: var(--cast-danger);
+}
+
+.cast-readiness__card-actions {
+  display: flex;
+  gap: var(--cast-space-3);
+  flex-wrap: wrap;
+  margin-top: var(--cast-space-3);
+}
+
+.cast-candidate__status-card {
+  max-width: 560px;
+  margin: var(--cast-space-8) auto;
+  padding: var(--cast-space-6);
+  background: var(--cast-surface);
+  border: 1px solid var(--cast-border);
+  border-radius: 12px;
+  display: grid;
+  gap: var(--cast-space-4);
+  justify-items: center;
+  text-align: center;
+}
+
+.cast-candidate__status-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--cast-brand-green-700);
+}
+
+.cast-candidate__status-card--closed .cast-candidate__status-icon {
+  color: var(--cast-danger);
+}
+
+.cast-candidate__status-title {
+  margin: 0;
+  font-size: var(--cast-text-xl);
+}
+
+.cast-candidate__status-description {
+  margin: 0;
+  color: var(--cast-text-muted);
+  font-size: var(--cast-text-sm);
+}

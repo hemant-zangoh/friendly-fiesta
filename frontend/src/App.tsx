@@ -7,6 +7,9 @@ import {
   navigateTo,
 } from './features/auth/AuthPages'
 import { CheckEmailPage } from './features/auth/recovery/CheckEmailPage'
+import { AssessmentWelcomePage } from './features/candidate/entry/AssessmentWelcomePage'
+import { ReadinessPage } from './features/candidate/readiness/ReadinessPage'
+import { UnavailableLinkCard } from './features/candidate/CandidateModals'
 import { useAuthSession } from './features/auth/session/useAuthSession'
 import { CreateAssessmentPage } from './features/recruiter/authoring/CreateAssessmentPage'
 import { DASHBOARD_NAV_ITEMS } from './features/recruiter/RecruiterPages'
@@ -33,6 +36,7 @@ const PUBLIC_ROUTES = new Set([
 interface HashRoute {
   path: string
   token: string | null
+  invitation: string | null
 }
 
 function parseHash(): HashRoute {
@@ -43,7 +47,12 @@ function parseHash(): HashRoute {
       ? rawPath
       : `/${rawPath}`
     : '/'
-  return { path, token: new URLSearchParams(rawQuery).get('token') }
+  const params = new URLSearchParams(rawQuery)
+  return {
+    path,
+    token: params.get('token'),
+    invitation: params.get('invitation'),
+  }
 }
 
 function useHashRoute(): HashRoute {
@@ -169,7 +178,17 @@ export default function App() {
   }
 
   if (route.path === '/invite') {
+    if (route.invitation) {
+      return <AssessmentWelcomePage invitationId={route.invitation} />
+    }
     return <CandidateInviteEntry />
+  }
+
+  if (route.path === '/readiness') {
+    if (route.invitation) {
+      return <ReadinessPage invitationId={route.invitation} />
+    }
+    return <UnavailableLinkCard />
   }
 
   if (!session.hasRole('recruiter')) {
