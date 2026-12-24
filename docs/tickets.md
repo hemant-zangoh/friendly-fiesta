@@ -219,6 +219,83 @@ which removes only authentication-owned tables and data, then revert the
 application and configuration changes. Foundation users, organizations,
 memberships, roles, assessments, and tenant audit events are preserved.
 
+## CAST-54 handoff
+
+CAST-54 (Plane step 21) implements assessment authoring in this isolated
+repository: scoped draft CRUD with optimistic `revision` protection, a
+question bank with contiguous sequencing and rubric validation, and the
+validated read-only snapshot that CAST-40 consumes for release. Publication,
+immutable versioning, AI proposal acceptance, and demo seeding remain with
+their owners.
+
+Approved files:
+
+- `backend/app/domains/authoring/router.py`
+- `backend/app/domains/authoring/drafts/service.py`
+- `backend/app/domains/authoring/questions/service.py`
+- `backend/app/domains/authoring/schemas.py`
+- `backend/migrations/postgres/0003_cast_54_authoring_drafts.sql`
+- `backend/migrations/postgres/0003_cast_54_authoring_drafts.down.sql`
+- `backend/app/core/database.py` (migration ledger registration)
+- `backend/app/main.py`
+- `backend/tests/test_authoring.py`
+- `docs/api/authoring.md`
+- `frontend/src/features/recruiter/authoring/CreateAssessmentPage.tsx`
+- `frontend/src/features/recruiter/authoring/questions/QuestionBuilder.tsx`
+- `frontend/src/features/recruiter/authoring/rubric/EditRubricDialog.tsx`
+- `frontend/src/features/recruiter/authoring/authoring.css`
+- `frontend/src/App.tsx`
+
+Product decisions recorded with the approval: closed question-type set;
+integer `points_max` per question with rubric maxima bounded by it;
+contiguous 1..n positions with atomic full-list reorder; optimistic
+`revision` writes rejected with 409 `stale_draft_revision`; stable question
+UUIDs across reorder; threshold bounded by total points.
+
+### CAST-54 verification status
+
+Completed in this environment:
+
+```sh
+python -m py_compile backend/app/domains/authoring/schemas.py \
+  backend/app/domains/authoring/router.py \
+  backend/app/domains/authoring/drafts/service.py \
+  backend/app/domains/authoring/questions/service.py \
+  backend/app/main.py backend/app/core/database.py \
+  backend/tests/test_authoring.py
+# PASS
+
+python - <<'CHECK_PY'
+# Stdlib migration-ledger check against the real core.database runner:
+# 0001 -> 0003 up, authoring tables present, CHECK constraints enforced,
+# full-chain down clears authoring state and the ledger, replay up is
+# idempotent, and foundation rows insert cleanly after replay.
+CHECK_PY
+# PASS: migration ledger up/down/up + CHECK constraints + idempotent up
+```
+
+Blocked in this environment (unchanged from prior handoffs; dependency
+installation approval was unavailable):
+
+```sh
+python -m pytest backend/tests/test_authoring.py
+# BLOCKED: no pytest module and no network to install backend/requirements.txt
+
+cd frontend && npx tsc -b && npm run test && npm run test:e2e && npm run build
+# BLOCKED: no frontend/node_modules, no package-lock.json, no npm cache,
+# and no network for installation
+```
+
+No first-usable-stack or visual-parity claim is made: the CAST-53 journey is
+not delivered here, and the four authoring PNG exports plus the visual audit
+were never supplied, so UI geometry remains prompt-based like the CAST-30
+tokens.
+
+Rollback: reverse the `0003_cast_54_authoring_drafts` ledger entry with its
+down migration (drops only authoring tables), then revert the router mount
+in `backend/app/main.py`, the ledger registration in `backend/app/core/database.py`,
+and the `#/assessments/new` route in `frontend/src/App.tsx`.
+
 ## Change control
 
 - Update these documents only when an approved ticket changes the contract.

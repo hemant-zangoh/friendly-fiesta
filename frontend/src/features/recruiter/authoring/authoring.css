@@ -1,0 +1,261 @@
+/*
+ * Assessment authoring layout (CAST-54).
+ *
+ * Values reuse the shared CAST design tokens; geometry is provisional
+ * until the Figma exports and visual audit are supplied (see
+ * docs/design-system/cast-design-system.md).
+ */
+
+.cast-authoring {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--cast-space-5);
+  align-items: start;
+}
+
+.cast-authoring__main {
+  display: grid;
+  gap: var(--cast-space-5);
+  min-width: 0;
+}
+
+.cast-authoring__form {
+  display: grid;
+  gap: var(--cast-space-4);
+}
+
+.cast-authoring__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cast-space-4);
+}
+
+.cast-authoring__field {
+  display: grid;
+  gap: var(--cast-space-1);
+  font-size: var(--cast-text-sm);
+  color: var(--cast-text-muted);
+}
+
+.cast-authoring__field--grow {
+  flex: 1 1 240px;
+}
+
+.cast-authoring__field--check {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: var(--cast-space-2);
+}
+
+.cast-authoring__field input,
+.cast-authoring__field textarea,
+.cast-authoring__field select,
+.cast-rubric__field input,
+.cast-rubric__field textarea {
+  font: inherit;
+  color: var(--cast-text);
+  background: var(--cast-surface);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  padding: var(--cast-space-2) var(--cast-space-3);
+}
+
+.cast-authoring__field input:focus-visible,
+.cast-authoring__field textarea:focus-visible,
+.cast-authoring__field select:focus-visible,
+.cast-rubric__field input:focus-visible,
+.cast-rubric__field textarea:focus-visible {
+  outline: var(--cast-focus-width) solid var(--cast-focus-ring);
+  outline-offset: var(--cast-focus-offset);
+}
+
+.cast-authoring__error {
+  color: var(--cast-danger);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-authoring__meta {
+  color: var(--cast-text-muted);
+  font-size: var(--cast-text-xs);
+}
+
+.cast-authoring__assistant {
+  position: sticky;
+  top: var(--cast-space-4);
+}
+
+.cast-authoring__coverage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cast-space-5);
+  padding: var(--cast-space-3) var(--cast-space-4);
+  background: var(--cast-cream-50);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-md);
+}
+
+.cast-authoring__coverage p {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+}
+
+.cast-authoring__coverage-value {
+  font-size: var(--cast-text-xl);
+  font-weight: 600;
+  color: var(--cast-text);
+}
+
+.cast-authoring__new {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--cast-space-3);
+  margin-top: var(--cast-space-4);
+}
+
+.cast-authoring__rows {
+  display: grid;
+  gap: var(--cast-space-3);
+  margin: var(--cast-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.cast-authoring__row {
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-md);
+  background: var(--cast-surface);
+  box-shadow: var(--cast-shadow-card);
+}
+
+.cast-authoring__row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cast-space-3);
+  padding: var(--cast-space-2) var(--cast-space-3);
+}
+
+.cast-authoring__row-toggle {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: var(--cast-space-3);
+  padding: var(--cast-space-2);
+  font: inherit;
+  text-align: left;
+  color: var(--cast-text);
+  background: none;
+  border: none;
+  border-radius: var(--cast-radius-sm);
+  cursor: pointer;
+}
+
+.cast-authoring__row-toggle:focus-visible {
+  outline: var(--cast-focus-width) solid var(--cast-focus-ring);
+  outline-offset: var(--cast-focus-offset);
+}
+
+.cast-authoring__row-position {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  font-size: var(--cast-text-sm);
+  font-weight: 600;
+  color: var(--cast-action-contrast);
+  background: var(--cast-action);
+  border-radius: 50%;
+}
+
+.cast-authoring__row-prompt {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cast-authoring__row-points {
+  font-size: var(--cast-text-sm);
+  color: var(--cast-text-muted);
+}
+
+.cast-authoring__row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cast-space-2);
+}
+
+.cast-authoring__detail {
+  padding: var(--cast-space-3) var(--cast-space-4);
+  border-top: 1px solid var(--cast-border);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-authoring__rubric-preview p {
+  margin: var(--cast-space-1) 0;
+}
+
+.cast-rubric {
+  display: grid;
+  gap: var(--cast-space-4);
+}
+
+.cast-rubric__banner {
+  margin: 0;
+  padding: var(--cast-space-3) var(--cast-space-4);
+  background: var(--cast-cream-100);
+  border-radius: var(--cast-radius-sm);
+}
+
+.cast-rubric__matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cast-text-sm);
+}
+
+.cast-rubric__caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--cast-text-muted);
+  padding-bottom: var(--cast-space-2);
+}
+
+.cast-rubric__matrix th,
+.cast-rubric__matrix td {
+  padding: var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cast-rubric__field {
+  display: grid;
+  gap: var(--cast-space-1);
+  margin-bottom: var(--cast-space-2);
+  color: var(--cast-text-muted);
+}
+
+.cast-rubric__level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--cast-space-3);
+  padding: var(--cast-space-2) 0;
+  border-bottom: 1px dashed var(--cast-border);
+}
+
+@media (max-width: 900px) {
+  .cast-authoring {
+    grid-template-columns: 1fr;
+  }
+
+  .cast-authoring__assistant {
+    position: static;
+  }
+}
