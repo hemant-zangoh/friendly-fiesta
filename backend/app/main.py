@@ -29,6 +29,7 @@ from backend.app.core.security import register_security_headers
 from backend.app.domains.auth.router import router as auth_router
 from backend.app.domains.authoring.router import router as authoring_router
 from backend.app.domains.invitations.router import router as invitations_router
+from backend.app.domains.readiness.router import router as readiness_router
 
 API_V1_PREFIX = "/api/v1"
 SAMPLE_IDS = tuple(f"sample-{number:04d}" for number in range(1, 151))
@@ -99,3 +100,4 @@ app.include_router(api_v1, prefix=API_V1_PREFIX)
 app.include_router(auth_router, prefix=API_V1_PREFIX)
 app.include_router(authoring_router, prefix=API_V1_PREFIX)
 app.include_router(invitations_router, prefix=API_V1_PREFIX)
+app.include_router(readiness_router, prefix=API_V1_PREFIX)

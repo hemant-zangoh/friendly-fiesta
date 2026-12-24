@@ -119,6 +119,52 @@ async function request<T>(
   return (await response.json()) as T
 }
 
+export interface ReadinessConsentState {
+  state: 'not_given' | 'given'
+  revision: number
+  consented_at: string | null
+}
+
+export interface ReadinessDeviceCheckState {
+  state: 'pending' | 'passed' | 'failed'
+  checked_at: string | null
+}
+
+export interface ReadinessPracticeState {
+  state: 'not_started' | 'completed'
+  completed_at: string | null
+}
+
+/** Ready probe: the invitation summary plus persisted readiness state. */
+export interface ReadinessReadyStatus {
+  outcome: 'ready'
+  invitation_id: string
+  assessment_id: string
+  release_version: number
+  title: string
+  duration_minutes: number | null
+  question_count: number
+  expires_at: string | null
+  consent: ReadinessConsentState
+  device_check: ReadinessDeviceCheckState
+  practice: ReadinessPracticeState
+  start_authorized: boolean
+  start_authorized_at: string | null
+}
+
+/** Closed probe: the assessment ended; carries its close timestamp. */
+export interface ReadinessClosedStatus {
+  outcome: 'closed'
+  closed_at: string | null
+}
+
+export type ReadinessStatus = ReadinessReadyStatus | ReadinessClosedStatus
+
+/** Start authorization result; the session handoff lands with CAST-55. */
+export interface StartAuthorization extends ReadinessReadyStatus {
+  handoff: string
+}
+
 export const api = {
   getSession: () => request<AuthState>('GET', '/auth/me'),
   signIn: (email: string, password: string) =>
@@ -134,4 +180,31 @@ export const api = {
     request<AuthAccepted>('POST', '/auth/forgot-password', { email }),
   resetPassword: (token: string, password: string) =>
     request<AuthAccepted>('POST', '/auth/reset-password', { token, password }),
+  readinessStatus: (invitationId: string) =>
+    request<ReadinessStatus>(
+      'GET',
+      `/readiness/${encodeURIComponent(invitationId)}/status`,
+    ),
+  recordConsent: (invitationId: string, revision: number) =>
+    request<ReadinessReadyStatus>(
+      'POST',
+      `/readiness/${encodeURIComponent(invitationId)}/consent`,
+      { revision },
+    ),
+  recordDeviceCheck: (invitationId: string, passed: boolean) =>
+    request<ReadinessReadyStatus>(
+      'POST',
+      `/readiness/${encodeURIComponent(invitationId)}/device-check`,
+      { passed },
+    ),
+  completePractice: (invitationId: string) =>
+    request<ReadinessReadyStatus>(
+      'POST',
+      `/readiness/${encodeURIComponent(invitationId)}/practice`,
+    ),
+  authorizeStart: (invitationId: string) =>
+    request<StartAuthorization>(
+      'POST',
+      `/readiness/${encodeURIComponent(invitationId)}/start-authorization`,
+    ),
 }
