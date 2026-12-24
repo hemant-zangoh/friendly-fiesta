@@ -8,6 +8,7 @@ import {
 } from './features/auth/AuthPages'
 import { CheckEmailPage } from './features/auth/recovery/CheckEmailPage'
 import { useAuthSession } from './features/auth/session/useAuthSession'
+import { CreateAssessmentPage } from './features/recruiter/authoring/CreateAssessmentPage'
 import { DASHBOARD_NAV_ITEMS } from './features/recruiter/RecruiterPages'
 import { RecruiterDashboardPage } from './features/recruiter/dashboard/DashboardPage'
 import { RecruiterShell } from './features/recruiter/shell/RecruiterShell'
@@ -187,6 +188,10 @@ export default function App() {
     route.path === '/dashboard' ||
     PUBLIC_ROUTES.has(route.path)
   const activeItemId = onDashboardRoot ? 'dashboard' : route.path.slice(1)
+  const isCreateAssessment = route.path === '/assessments/new'
+  const authoringMembership = session.state.memberships.find(
+    (membership) => membership.role_name === 'recruiter',
+  )
 
   return (
     <>
@@ -203,7 +208,13 @@ export default function App() {
         activeItemId={activeItemId}
         navItems={DASHBOARD_NAV_ITEMS}
       >
-        <RecruiterDashboardPage />
+        {isCreateAssessment ? (
+          <CreateAssessmentPage
+            organizationId={authoringMembership?.organization_id ?? ''}
+          />
+        ) : (
+          <RecruiterDashboardPage />
+        )}
       </RecruiterShell>
     </>
   )

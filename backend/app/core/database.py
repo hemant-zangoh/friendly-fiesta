@@ -30,6 +30,11 @@ MIGRATIONS = (
         _MIGRATIONS_DIR / "0002_cast_auth.sql",
         _MIGRATIONS_DIR / "0002_cast_auth.down.sql",
     ),
+    (
+        "0003_cast_54_authoring_drafts",
+        _MIGRATIONS_DIR / "0003_cast_54_authoring_drafts.sql",
+        _MIGRATIONS_DIR / "0003_cast_54_authoring_drafts.down.sql",
+    ),
 )
 
 
