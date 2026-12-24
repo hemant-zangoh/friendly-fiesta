@@ -296,6 +296,68 @@ down migration (drops only authoring tables), then revert the router mount
 in `backend/app/main.py`, the ledger registration in `backend/app/core/database.py`,
 and the `#/assessments/new` route in `frontend/src/App.tsx`.
 
+## CAST-26 — question list and written-answer experience
+
+Shipped paths (Plane step 29, work item 3d5a827e-d8d8-49d6-8dad-63c62c4e31d5):
+
+- `backend/app/domains/assessment/router.py`
+- `backend/app/domains/assessment/questions/router.py`
+- `backend/app/domains/assessment/questions/service.py`
+- `backend/app/core/database.py`
+- `backend/app/main.py`
+- `backend/migrations/postgres/0007_cast_26_question_drafts.sql`
+- `backend/tests/test_question_answers.py`
+- `frontend/src/features/candidate/questions/QuestionsOverviewPage.tsx`
+- `frontend/src/features/candidate/questions/questions.css`
+- `frontend/src/features/candidate/ChallengeOverview.tsx`
+- `frontend/src/App.tsx`
+- `frontend/src/shared/api.ts`
+
+Product decisions recorded with the approval: plain-text written answers
+with a server-enforced 10,000-character cap; choice answers validated
+against the released version's options and rejected with 422 while the
+contract carries no options; versioned per-question `PUT` writes whose
+stale revisions are rejected with 409 `stale_question_draft_revision`;
+identical replays of the applied revision return the current state without
+incrementing; submitted sessions reject writes with 409 `session_submitted`;
+the countdown derives from server-provided `server_time`/`deadline` rather
+than a local clock; a stale response older than the applied revision is
+dropped client-side and never overwrites a newer local edit.
+
+### CAST-26 verification status
+
+Completed in this environment:
+
+```sh
+python -m py_compile backend/app/domains/assessment/router.py \
+  backend/app/domains/assessment/questions/router.py \
+  backend/app/domains/assessment/questions/service.py \
+  backend/app/core/database.py backend/app/main.py \
+  backend/tests/test_question_answers.py
+# PASS
+```
+
+Blocked in this environment (unchanged from prior handoffs; dependency
+installation approval was unavailable and the network is unreachable):
+
+```sh
+python -m pytest backend/tests/test_question_answers.py
+# BLOCKED: no pytest module and no network to install backend/requirements.txt
+
+cd frontend && npx tsc -b && npm run lint && npm run test && npm run test:e2e && npm run build
+# BLOCKED: no frontend/node_modules and no npm cache or network for installation
+```
+
+No visual-parity claim is made: the two CAST-26 PNG exports and the visual
+audit were never supplied, so UI geometry remains prompt-based like the
+CAST-30 tokens.
+
+Rollback: reverse the `0007_cast_26_question_drafts` ledger entry with its
+down migration (drops only the question draft table), then revert the
+router mount in `backend/app/main.py`, the ledger registration in
+`backend/app/core/database.py`, and the `#/challenge` and `#/questions`
+routes in `frontend/src/App.tsx`.
+
 ## Change control
 
 - Update these documents only when an approved ticket changes the contract.

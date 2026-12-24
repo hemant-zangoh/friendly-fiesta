@@ -9,6 +9,8 @@ import {
 import { CheckEmailPage } from './features/auth/recovery/CheckEmailPage'
 import { AssessmentWelcomePage } from './features/candidate/entry/AssessmentWelcomePage'
 import { ReadinessPage } from './features/candidate/readiness/ReadinessPage'
+import { ChallengeOverview } from './features/candidate/ChallengeOverview'
+import { QuestionsOverviewPage } from './features/candidate/questions/QuestionsOverviewPage'
 import { UnavailableLinkCard } from './features/candidate/CandidateModals'
 import { useAuthSession } from './features/auth/session/useAuthSession'
 import { CreateAssessmentPage } from './features/recruiter/authoring/CreateAssessmentPage'
@@ -37,6 +39,7 @@ interface HashRoute {
   path: string
   token: string | null
   invitation: string | null
+  session: string | null
 }
 
 function parseHash(): HashRoute {
@@ -52,6 +55,7 @@ function parseHash(): HashRoute {
     path,
     token: params.get('token'),
     invitation: params.get('invitation'),
+    session: params.get('session'),
   }
 }
 
@@ -187,6 +191,20 @@ export default function App() {
   if (route.path === '/readiness') {
     if (route.invitation) {
       return <ReadinessPage invitationId={route.invitation} />
+    }
+    return <UnavailableLinkCard />
+  }
+
+  if (route.path === '/challenge') {
+    if (route.session) {
+      return <ChallengeOverview sessionId={route.session} />
+    }
+    return <UnavailableLinkCard />
+  }
+
+  if (route.path === '/questions') {
+    if (route.session) {
+      return <QuestionsOverviewPage sessionId={route.session} />
     }
     return <UnavailableLinkCard />
   }

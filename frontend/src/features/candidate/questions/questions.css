@@ -1,0 +1,272 @@
+/*
+ * Candidate question list and challenge overview styles (CAST-26).
+ *
+ * Geometry is prompt-based: the Figma PNG exports and the visual audit
+ * were not supplied with this task, so pixel reconciliation stays pending
+ * in line with the CAST-30 token precedent. Colors and spacing come from
+ * the shared design tokens only.
+ */
+
+.cast-questions__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--cast-space-6);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--cast-space-6);
+}
+
+.cast-questions__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-5);
+  min-width: 0;
+}
+
+.cast-questions__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-2);
+}
+
+.cast-questions__nav-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--cast-space-3);
+  padding: var(--cast-space-3) var(--cast-space-4);
+  border: 1px solid var(--cast-border);
+  border-radius: 8px;
+  background: var(--cast-surface);
+  color: var(--cast-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cast-questions__nav-item[aria-current='true'] {
+  border-color: var(--cast-action);
+  box-shadow: 0 0 0 1px var(--cast-action);
+}
+
+.cast-questions__nav-item:focus-visible,
+.cast-questions__card textarea:focus-visible,
+.cast-questions__choices input:focus-visible {
+  outline: 2px solid var(--cast-focus-ring);
+  outline-offset: 2px;
+}
+
+.cast-questions__nav-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--cast-cream-100);
+  color: var(--cast-brand-green-900);
+  font-weight: 600;
+}
+
+.cast-questions__nav-prompt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cast-questions__nav-state {
+  font-size: var(--cast-text-sm, 0.875rem);
+  color: var(--cast-text-muted);
+}
+
+.cast-questions__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-4);
+  padding: var(--cast-space-6);
+  border: 1px solid var(--cast-border);
+  border-radius: 12px;
+  background: var(--cast-surface);
+}
+
+.cast-questions__meta {
+  margin: 0;
+  font-size: var(--cast-text-sm, 0.875rem);
+  color: var(--cast-text-muted);
+}
+
+.cast-questions__prompt {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.cast-questions__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-2);
+}
+
+.cast-questions__field-label {
+  font-weight: 600;
+}
+
+.cast-questions__field textarea {
+  width: 100%;
+  padding: var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: 8px;
+  background: var(--cast-cream-50);
+  color: var(--cast-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.cast-questions__counter {
+  align-self: flex-end;
+  font-size: var(--cast-text-sm, 0.875rem);
+  color: var(--cast-text-muted);
+}
+
+.cast-questions__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-3);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.cast-questions__choices legend {
+  margin-bottom: var(--cast-space-2);
+  font-weight: 600;
+}
+
+.cast-questions__choices label {
+  display: flex;
+  align-items: center;
+  gap: var(--cast-space-3);
+  padding: var(--cast-space-3) var(--cast-space-4);
+  border: 1px solid var(--cast-border);
+  border-radius: 8px;
+  background: var(--cast-cream-50);
+  cursor: pointer;
+}
+
+.cast-questions__save,
+.cast-questions__notice,
+.cast-questions__unavailable {
+  margin: 0;
+  font-size: var(--cast-text-sm, 0.875rem);
+}
+
+.cast-questions__save {
+  color: var(--cast-text-muted);
+}
+
+.cast-questions__notice {
+  color: var(--cast-danger);
+}
+
+.cast-questions__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-5);
+  align-self: start;
+  position: sticky;
+  top: var(--cast-space-5);
+  padding: var(--cast-space-5);
+  border: 1px solid var(--cast-border);
+  border-radius: 12px;
+  background: var(--cast-surface);
+}
+
+.cast-questions__rail-label {
+  margin: 0 0 var(--cast-space-1, 4px);
+  font-size: var(--cast-text-sm, 0.875rem);
+  color: var(--cast-text-muted);
+}
+
+.cast-questions__rail-value {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.cast-questions__rail-note {
+  margin: 0;
+  font-size: var(--cast-text-sm, 0.875rem);
+  color: var(--cast-text-muted);
+}
+
+.cast-overview__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: var(--cast-space-5);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--cast-space-6);
+}
+
+.cast-overview__brief {
+  padding: var(--cast-space-6);
+  border: 1px solid var(--cast-border);
+  border-radius: 12px;
+  background: var(--cast-surface);
+}
+
+.cast-overview__brief h1 {
+  margin: 0 0 var(--cast-space-3);
+  font-size: 1.5rem;
+}
+
+.cast-overview__brief p {
+  margin: 0;
+  color: var(--cast-text-muted);
+  line-height: 1.5;
+}
+
+.cast-overview__context {
+  padding: var(--cast-space-5);
+  border: 1px solid var(--cast-border);
+  border-radius: 12px;
+  background: var(--cast-cream-50);
+}
+
+.cast-overview__context dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-4);
+  margin: 0;
+}
+
+.cast-overview__context dt {
+  font-size: var(--cast-text-sm, 0.875rem);
+  color: var(--cast-text-muted);
+}
+
+.cast-overview__context dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cast-overview__start {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--cast-space-4) var(--cast-space-5);
+  border: 1px solid var(--cast-border);
+  border-radius: 12px;
+  background: var(--cast-surface);
+}
+
+@media (max-width: 900px) {
+  .cast-questions__layout,
+  .cast-overview__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cast-questions__rail {
+    position: static;
+  }
+}

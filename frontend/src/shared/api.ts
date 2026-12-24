@@ -165,6 +165,62 @@ export interface StartAuthorization extends ReadinessReadyStatus {
   handoff: string
 }
 
+export interface CandidateQuestionChoice {
+  id: string
+  label: string
+}
+
+export interface CandidateQuestionDraft {
+  kind: 'written' | 'choice'
+  text: string | null
+  choice_id: string | null
+  revision: number
+  updated_at: string
+}
+
+export interface CandidateQuestion {
+  id: string
+  position: number
+  question_type: string
+  prompt: string
+  points_max: number
+  requirements: string
+  answer_kind: 'written' | 'choice'
+  choices: CandidateQuestionChoice[] | null
+  draft: CandidateQuestionDraft | null
+}
+
+export interface QuestionsProgress {
+  answered: number
+  total: number
+}
+
+/** Pinned released question set for one attempt session (CAST-26). */
+export interface QuestionsSet {
+  session_id: string
+  assessment_id: string
+  title: string
+  description: string
+  duration_minutes: number | null
+  server_time: string
+  deadline: string | null
+  submitted: boolean
+  progress: QuestionsProgress
+  questions: CandidateQuestion[]
+}
+
+export interface AnswerUpdated {
+  question_id: string
+  draft: CandidateQuestionDraft
+}
+
+export interface AnswerWrite {
+  revision: number
+  kind: 'written' | 'choice'
+  text?: string
+  choice_id?: string
+}
+
 export const api = {
   getSession: () => request<AuthState>('GET', '/auth/me'),
   signIn: (email: string, password: string) =>
@@ -206,5 +262,20 @@ export const api = {
     request<StartAuthorization>(
       'POST',
       `/readiness/${encodeURIComponent(invitationId)}/start-authorization`,
+    ),
+  questionsSet: (sessionId: string) =>
+    request<QuestionsSet>(
+      'GET',
+      `/sessions/${encodeURIComponent(sessionId)}/questions`,
+    ),
+  updateQuestionAnswer: (
+    sessionId: string,
+    questionId: string,
+    body: AnswerWrite,
+  ) =>
+    request<AnswerUpdated>(
+      'PUT',
+      `/sessions/${encodeURIComponent(sessionId)}/questions/${encodeURIComponent(questionId)}`,
+      body,
     ),
 }
