@@ -1,0 +1,289 @@
+/*
+ * Candidate coding workspace styles (CAST-36 / CAST-PLAN-08, slice 1).
+ *
+ * Geometry is prompt-based: the Figma PNG exports and the visual audit were
+ * not supplied with this task, so pixel reconciliation stays pending in line
+ * with the CAST-26/CAST-30 precedent. Colors, spacing, and focus states come
+ * from the shared design tokens only.
+ */
+
+.cast-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-5);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--cast-space-6);
+  font-family: var(--cast-font-sans);
+  color: var(--cast-text);
+}
+
+.cast-workspace__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cast-space-4);
+}
+
+.cast-workspace__title {
+  margin: 0;
+  font-size: var(--cast-text-2xl);
+  line-height: var(--cast-leading-tight);
+}
+
+.cast-workspace__subtitle {
+  margin: var(--cast-space-1) 0 0;
+  color: var(--cast-text-muted);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-workspace__meta {
+  display: flex;
+  gap: var(--cast-space-6);
+  margin: 0;
+}
+
+.cast-workspace__meta dt {
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cast-workspace__meta dd {
+  margin: var(--cast-space-1) 0 0;
+  font-size: var(--cast-text-sm);
+}
+
+/* Three-panel layout: files | editor | execution. */
+.cast-workspace__layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
+  gap: var(--cast-space-4);
+  align-items: stretch;
+  min-height: 480px;
+}
+
+.cast-workspace__layout--files-collapsed {
+  grid-template-columns: 56px minmax(0, 1fr) 320px;
+}
+
+.cast-workspace__files,
+.cast-workspace__editor,
+.cast-workspace__execution {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-3);
+  min-width: 0;
+  padding: var(--cast-space-4);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-md);
+  background: var(--cast-surface);
+  box-shadow: var(--cast-shadow-card);
+}
+
+.cast-workspace__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cast-space-2);
+}
+
+.cast-workspace__panel-title {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+  font-weight: 600;
+}
+
+.cast-workspace__collapse {
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-cream-50);
+  color: var(--cast-text);
+  font: inherit;
+  font-size: var(--cast-text-xs);
+  padding: var(--cast-space-1) var(--cast-space-2);
+  cursor: pointer;
+}
+
+.cast-workspace__collapse:hover {
+  background: var(--cast-cream-100);
+}
+
+.cast-workspace__file-list,
+.cast-workspace__job-list,
+.cast-workspace__artifact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cast-workspace__file {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--cast-space-2) var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-surface);
+  color: var(--cast-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cast-workspace__file:hover {
+  background: var(--cast-cream-50);
+}
+
+.cast-workspace__file[aria-current='true'] {
+  border-color: var(--cast-action);
+  box-shadow: 0 0 0 1px var(--cast-action);
+}
+
+.cast-workspace__file-name {
+  font-size: var(--cast-text-sm);
+  font-weight: 600;
+}
+
+.cast-workspace__file-path {
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.cast-workspace__editor-path {
+  margin: 0;
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.cast-workspace__editor-content {
+  flex: 1;
+  margin: 0;
+  padding: var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-cream-50);
+  font-size: var(--cast-text-sm);
+  line-height: var(--cast-leading-normal);
+  overflow: auto;
+}
+
+.cast-workspace__action-label {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+}
+
+.cast-workspace__result-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cast-space-2);
+}
+
+.cast-workspace__job,
+.cast-workspace__artifact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--cast-space-2) var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-cream-50);
+}
+
+.cast-workspace__job-status {
+  font-size: var(--cast-text-xs);
+  font-weight: 600;
+}
+
+.cast-workspace__job-status--succeeded {
+  color: var(--cast-action);
+}
+
+.cast-workspace__job-status--failed,
+.cast-workspace__job-status--timed_out {
+  color: var(--cast-danger);
+}
+
+.cast-workspace__job-status--queued,
+.cast-workspace__job-status--running,
+.cast-workspace__job-status--canceled {
+  color: var(--cast-text-muted);
+}
+
+.cast-workspace__job-language,
+.cast-workspace__job-summary,
+.cast-workspace__artifact-meta {
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+}
+
+.cast-workspace__artifact-name {
+  font-size: var(--cast-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.cast-workspace__panel-empty {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+  color: var(--cast-text-muted);
+}
+
+.cast-workspace__runner-unavailable {
+  margin: 0;
+  padding: var(--cast-space-3);
+  border: 1px dashed var(--cast-border);
+  border-radius: var(--cast-radius-sm);
+  background: var(--cast-cream-50);
+  font-size: var(--cast-text-sm);
+}
+
+.cast-workspace__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cast-space-3);
+  padding-top: var(--cast-space-4);
+  border-top: 1px solid var(--cast-border);
+}
+
+.cast-workspace__run-hint {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--cast-text-xs);
+  color: var(--cast-text-muted);
+}
+
+.cast-workspace__actions {
+  display: flex;
+  gap: var(--cast-space-3);
+}
+
+/* Focus visibility (WCAG 2.2 AA). */
+.cast-workspace :focus-visible {
+  outline: var(--cast-focus-width) solid var(--cast-focus-ring);
+  outline-offset: var(--cast-focus-offset);
+}
+
+/* Reduced motion: state changes stay instant. */
+@media (prefers-reduced-motion: reduce) {
+  .cast-workspace * {
+    transition: none;
+  }
+}
+
+/* Narrow viewports: stack the three panes. */
+@media (max-width: 960px) {
+  .cast-workspace__layout,
+  .cast-workspace__layout--files-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
