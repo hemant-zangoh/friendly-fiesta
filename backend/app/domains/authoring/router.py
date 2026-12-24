@@ -23,6 +23,7 @@ from backend.app.core.deps import (
 from backend.app.core.errors import ApiError
 from backend.app.domains.authoring.drafts import service as drafts
 from backend.app.domains.authoring.questions import service as questions
+from backend.app.domains.authoring.release.router import router as release_router
 from backend.app.domains.authoring.schemas import (
     DraftCreateIn,
     DraftDetailOut,
@@ -36,6 +37,9 @@ from backend.app.domains.authoring.schemas import (
 )
 
 router = APIRouter(prefix="/authoring", tags=["authoring"])
+
+# CAST-40 lifecycle actions (publish/schedule/end) mount under this router.
+router.include_router(release_router)
 
 
 def require_workspace_recruiter(
