@@ -1,0 +1,110 @@
+/* Manage candidates layout (CAST-29). Built from the shared design tokens
+ * and the written Plane prompts; pixel reconciliation against the PNG
+ * exports and visual audit is pending until those assets are supplied. */
+
+.manage-candidates {
+  display: grid;
+  gap: var(--cast-space-4);
+}
+
+.manage-candidates__heading {
+  margin: 0;
+  font-size: var(--cast-text-2xl);
+  line-height: var(--cast-leading-tight);
+}
+
+.manage-candidates__notice {
+  margin: 0;
+  padding: var(--cast-space-2) var(--cast-space-3);
+  border: 1px solid var(--cast-border);
+  border-radius: 6px;
+  background: var(--cast-cream-100);
+  font-size: var(--cast-text-sm);
+}
+
+.manage-candidates__notice--error {
+  border-color: var(--cast-danger);
+  color: var(--cast-danger);
+}
+
+.manage-candidates__invite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--cast-space-4);
+}
+
+.manage-candidates__invite .cast-card__body {
+  display: grid;
+  gap: var(--cast-space-3);
+}
+
+.manage-candidates__field {
+  display: grid;
+  gap: var(--cast-space-1);
+  font-size: var(--cast-text-sm);
+  font-weight: 600;
+}
+
+.manage-candidates__field input,
+.manage-candidates__field select,
+.manage-candidates__field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: var(--cast-space-2);
+  border: 1px solid var(--cast-border);
+  border-radius: 6px;
+  background: var(--cast-surface);
+  color: var(--cast-text);
+}
+
+.manage-candidates__field input:focus-visible,
+.manage-candidates__field select:focus-visible,
+.manage-candidates__field textarea:focus-visible {
+  outline: var(--cast-focus-width) solid var(--cast-focus-ring);
+  outline-offset: var(--cast-focus-offset);
+}
+
+.manage-candidates__hint {
+  margin: 0;
+  font-size: var(--cast-text-sm);
+  color: var(--cast-text-muted);
+}
+
+.manage-candidates__bulk-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--cast-space-1);
+  font-size: var(--cast-text-sm);
+}
+
+.manage-candidates__bulk-results li {
+  display: flex;
+  gap: var(--cast-space-2);
+  justify-content: space-between;
+}
+
+.manage-candidates__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cast-text-sm);
+}
+
+.manage-candidates__table th,
+.manage-candidates__table td {
+  text-align: start;
+  padding: var(--cast-space-2);
+  border-block-end: 1px solid var(--cast-border);
+}
+
+.manage-candidates__table th {
+  font-weight: 600;
+  color: var(--cast-text-muted);
+}
+
+.manage-candidates__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cast-space-2);
+}
