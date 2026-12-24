@@ -10,11 +10,12 @@ import { CheckEmailPage } from './features/auth/recovery/CheckEmailPage'
 import { useAuthSession } from './features/auth/session/useAuthSession'
 import { CreateAssessmentPage } from './features/recruiter/authoring/CreateAssessmentPage'
 import { DASHBOARD_NAV_ITEMS } from './features/recruiter/RecruiterPages'
+import { ManageCandidates } from './features/recruiter/ManageCandidates'
 import { RecruiterDashboardPage } from './features/recruiter/dashboard/DashboardPage'
 import { RecruiterShell } from './features/recruiter/shell/RecruiterShell'
 import { api } from './shared/api'
 import { applyDocumentLocale, resolveLocale } from './shared/i18n'
-import { Button, ErrorState, LoadingState } from './shared/ui'
+import { Button, EmptyState, ErrorState, LoadingState } from './shared/ui'
 
 /** Configured branding placeholder; real branding lands with a later ticket. */
 const BRAND_NAME = 'Interview OS'
@@ -57,15 +58,19 @@ function useHashRoute(): HashRoute {
   return route
 }
 
-/** Candidate invitation entry; deliberately separate from workspace sign-in. */
+/**
+ * Candidate invitation entry; deliberately separate from workspace sign-in.
+ * The link token is only usable through the authenticated accept flow, so
+ * this page reports one safe unavailable result and reveals no account data.
+ */
 function CandidateInviteEntry() {
   return (
     <div className="cast-invite">
       <h1>Assessment invitation</h1>
-      <p>
-        Invitation links open the candidate assessment experience. This entry
-        stays separate from workspace sign-in and recruiter routes.
-      </p>
+      <EmptyState
+        title="Invitation unavailable"
+        description="This invitation link is invalid, expired, or already used. Sign in with the invited account and ask your recruiter for a new invitation if you still need access."
+      />
     </div>
   )
 }
@@ -189,6 +194,7 @@ export default function App() {
     PUBLIC_ROUTES.has(route.path)
   const activeItemId = onDashboardRoot ? 'dashboard' : route.path.slice(1)
   const isCreateAssessment = route.path === '/assessments/new'
+  const isManageCandidates = route.path === '/candidates'
   const authoringMembership = session.state.memberships.find(
     (membership) => membership.role_name === 'recruiter',
   )
@@ -210,6 +216,10 @@ export default function App() {
       >
         {isCreateAssessment ? (
           <CreateAssessmentPage
+            organizationId={authoringMembership?.organization_id ?? ''}
+          />
+        ) : isManageCandidates ? (
+          <ManageCandidates
             organizationId={authoringMembership?.organization_id ?? ''}
           />
         ) : (
