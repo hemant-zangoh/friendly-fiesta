@@ -143,3 +143,35 @@ class SnapshotOut(AuthoringModel):
 
 class IdOut(AuthoringModel):
     id: str
+
+
+ReleaseStatus = Literal["scheduled", "published", "ended"]
+
+
+class PublishIn(AuthoringModel):
+    """Publish request; ``revision`` must match the draft's current revision."""
+
+    revision: Revision
+
+
+class ReleaseOut(AuthoringModel):
+    id: str
+    organization_id: str
+    draft_id: str
+    title: str
+    status: ReleaseStatus
+    current_version: int
+    scheduled_at: Optional[str]
+    ended_at: Optional[str]
+    created_at: str
+    updated_at: str
+
+
+class ReleasePageOut(AuthoringModel):
+    items: List[ReleaseOut]
+    limit: int
+    next_cursor: Optional[str]
+
+
+class ReleaseDetailOut(ReleaseOut):
+    snapshot: SnapshotOut
